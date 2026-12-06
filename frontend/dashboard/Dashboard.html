@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoGuard — Dasbor Utama</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'violet-accent': '#7C3AED',
+        'cyan-glow': '#38BDF8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3F008E',
+        'dark-secondary-container': '#6001D1',
+        'dark-on-secondary-container': '#C9AEFF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+        'scan-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'scan-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'scan-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../shared/api.js"></script>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-dark-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar (App Shell) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-dark-surface-container-low/95 backdrop-blur-xl border-r border-dark-outline-variant/50 flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-xs">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-primary-container/25 border border-dark-primary/40 text-dark-primary">
+              <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <span class="font-headline text-headline-sm text-dark-on-surface">CryptoGuard</span>
+          </a>
+          <button id="close-sidebar" type="button" aria-label="Tutup navigasi" class="lg:hidden p-1.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Navigasi ruang kerja">
+          <a href="Dashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-dark-primary-container/20 text-dark-primary border border-dark-primary/30 font-label text-label-lg">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Dasbor</span>
+          </a>
+          <a href="../text-crypto/TextCryptography.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change font-label text-label-lg">
+            <i data-lucide="file-key-2" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Kriptografi Teks</span>
+          </a>
+          <a href="../image-crypto/MultimediaCryptography.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change font-label text-label-lg">
+            <i data-lucide="image" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Brankas Multimedia</span>
+          </a>
+          <a href="../algorithm-info/AlgorithmInfo.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change font-label text-label-lg">
+            <i data-lucide="book-open-check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Spesifikasi Algoritma</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="rounded-md bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-dark-on-surface">Mesin AES-256-GCM</span>
+            <span id="engine-dot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Mesin kriptografi daring" class="inline-block w-2.5 h-2.5 rounded-full bg-success shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+          </div>
+          <p id="engine-text" class="font-mono text-mono-sm text-dark-on-surface-variant">API Python · Memeriksa…</p>
+        </div>
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Beranda</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top App Bar -->
+      <header class="sticky top-0 z-20 h-16 px-gutter-lg lg:px-gutter-xl border-b border-dark-outline-variant/40 bg-dark-surface/80 backdrop-blur-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="open-sidebar" type="button" aria-label="Buka navigasi" class="lg:hidden p-2 rounded-md bg-dark-surface-container border border-dark-outline-variant/60 text-dark-on-surface">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <h1 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Pusat Keamanan</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/15 text-success border border-success/30">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">AES-256-GCM TERVERIFIKASI</span>
+          </span>
+          <a href="../text-crypto/TextCryptography.html" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container border border-dark-primary/40 shadow-[0_0_16px_rgba(37,99,235,0.3)] hover:bg-electric-blue transition-colors duration-state-change whitespace-nowrap">
+            <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Enkripsi Baru</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Welcome Banner with Animated Cybersecurity Visual & Quick Actions -->
+        <section class="rounded-xl bg-gradient-to-br from-dark-surface-container via-dark-surface-container-low to-dark-primary-container/15 border border-dark-outline-variant/60 p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center shadow-[0_8px_32px_rgba(12,14,22,0.5)]">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-dark-primary">SESSION ENCLAVE #CG-8841</span>
+              <span class="text-dark-outline">·</span>
+              <span id="banner-engine" class="font-mono text-mono-sm text-dark-on-surface-variant">API Python Siap</span>
+            </div>
+            <h2 class="font-display text-display-md-mobile lg:text-display-md text-dark-on-surface" data-design-text-token="display-md">
+              Brankas Kriptografi Tanpa Pengetahuan
+            </h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose">
+              Pilih ruang kerja untuk mengenkripsi teks sensitif atau data gambar biner dengan kunci AES-GCM 256-bit. Semua operasi diproses oleh backend Python (FastAPI); kata sandi dan kunci tidak pernah disimpan.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="../text-crypto/TextCryptography.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-dark-primary-container text-dark-on-primary-container border border-dark-primary/40 shadow-[0_0_20px_rgba(37,99,235,0.35)] hover:bg-electric-blue transition-colors duration-state-change">
+                <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Enkripsi Teks</span>
+              </a>
+              <a href="../image-crypto/MultimediaCryptography.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary/40 shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:bg-violet-accent transition-colors duration-state-change">
+                <i data-lucide="image" class="w-4 h-4" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Enkripsi Gambar</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Animated SVG Security Radar Visual -->
+          <div class="lg:col-span-4 flex items-center justify-center">
+            <div class="relative w-44 h-44 rounded-full bg-dark-surface-container-lowest/80 border border-dark-primary/30 flex items-center justify-center shadow-[0_0_32px_rgba(37,99,235,0.2)]">
+              <svg viewBox="0 0 120 120" class="w-36 h-36" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#434655" stroke-width="1" stroke-dasharray="4 4"></circle>
+                <circle cx="60" cy="60" r="36" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-opacity="0.6"></circle>
+                <circle cx="60" cy="60" r="20" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-opacity="0.7"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center gap-1">
+                <i data-lucide="shield-check" class="w-8 h-8 text-dark-primary" aria-hidden="true"></i>
+                <span id="stat-integrity" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">—</span>
+                <span class="font-label text-label-sm text-success">BERHASIL</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Overview Cards (Varied Layout) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch" aria-label="Ringkasan brankas">
+          <a href="../text-crypto/TextCryptography.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-dark-surface-container/80 backdrop-blur-xl border border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-dark-primary/70 transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-primary-container/20 text-dark-primary border border-dark-primary/30">
+                  <i data-lucide="file-key-2" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Enkripsi Teks</h3>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-dark-primary" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <span id="stat-text" class="font-display text-headline-lg text-dark-on-surface tabular-nums">0</span>
+              <span id="stat-text-sub" class="font-mono text-mono-sm text-success">0 didekripsi</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Data UTF-8 dan token Base64 yang telah dienkripsi
+            </p>
+          </a>
+
+          <a href="../image-crypto/MultimediaCryptography.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-dark-surface-container/80 backdrop-blur-xl border border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-dark-secondary/70 transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-secondary-container/25 text-dark-secondary border border-dark-secondary/30">
+                  <i data-lucide="image" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Enkripsi Gambar</h3>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-dark-secondary" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <span id="stat-image" class="font-display text-headline-lg text-dark-on-surface tabular-nums">0</span>
+              <span id="stat-image-sub" class="font-mono text-mono-sm text-dark-secondary">0 B</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Data multimedia dienkripsi dalam format .cgenc
+            </p>
+          </a>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container/80 backdrop-blur-xl border border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success/15 text-success border border-success/30">
+                  <i data-lucide="activity" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Aktivitas Terkini</h3>
+              </div>
+              <span id="stat-rate" class="font-mono text-mono-sm text-success">—</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <span id="stat-latency" class="font-display text-headline-lg text-dark-on-surface tabular-nums">—</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">Rata-rata latensi</span>
+            </div>
+            <p id="stat-auth" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Tidak ada ketidakcocokan tag autentikasi dalam 24 jam terakhir
+            </p>
+          </article>
+        </section>
+
+        <!-- Bottom Grid: Throughput Chart + Recent Encryption Activity -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Animated Throughput Chart -->
+          <article class="lg:col-span-5 rounded-lg bg-dark-surface-container/80 backdrop-blur-xl border border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-dark-on-surface">Aktivitas Sandi 7 Hari</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Operasi enkripsi per hari</p>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-primary">AES-256-GCM</span>
+            </header>
+
+            <div class="h-44 flex items-end justify-between gap-gutter-sm pt-gutter-md">
+              <div class="flex-1 h-full flex flex-col items-center justify-end gap-gutter-xs">
+                <div data-bar="0" class="w-full rounded-t-sm bg-dark-primary-container/50 border-t border-dark-primary" style="height: 48%"></div>
+                <span data-bar-label="0" class="font-mono text-mono-sm text-dark-on-surface-variant">Sen</span>
+              </div>
+              <div class="flex-1 h-full flex flex-col items-center justify-end gap-gutter-xs">
+                <div data-bar="1" class="w-full rounded-t-sm bg-dark-primary-container/60 border-t border-dark-primary" style="height: 64%"></div>
+                <span data-bar-label="1" class="font-mono text-mono-sm text-dark-on-surface-variant">Sel</span>
+              </div>
+              <div class="flex-1 h-full flex flex-col items-center justify-end gap-gutter-xs">
+                <div data-bar="2" class="w-full rounded-t-sm bg-dark-secondary-container/60 border-t border-dark-secondary" style="height: 55%"></div>
+                <span data-bar-label="2" class="font-mono text-mono-sm text-dark-on-surface-variant">Rab</span>
+              </div>
+              <div class="flex-1 h-full flex flex-col items-center justify-end gap-gutter-xs">
+                <div data-bar="3" class="w-full rounded-t-sm bg-dark-primary-container/80 border-t border-dark-primary" style="height: 82%"></div>
+                <span data-bar-label="3" class="font-mono text-mono-sm text-dark-on-surface-variant">Kam</span>
+              </div>
+              <div class="flex-1 h-full flex flex-col items-center justify-end gap-gutter-xs">
+                <div data-bar="4" class="w-full rounded-t-sm bg-dark-secondary-container/80 border-t border-dark-secondary" style="height: 70%"></div>
+                <span data-bar-label="4" class="font-mono text-mono-sm text-dark-on-surface-variant">Jum</span>
+              </div>
+              <div class="flex-1 h-full flex flex-col items-center justify-end gap-gutter-xs">
+                <div data-bar="5" class="w-full rounded-t-sm bg-dark-primary-container/50 border-t border-dark-primary" style="height: 42%"></div>
+                <span data-bar-label="5" class="font-mono text-mono-sm text-dark-on-surface-variant">Sab</span>
+              </div>
+              <div class="flex-1 h-full flex flex-col items-center justify-end gap-gutter-xs">
+                <div data-bar="6" class="w-full rounded-t-sm bg-electric-blue border-t border-cyan-glow shadow-[0_0_16px_rgba(56,189,248,0.4)]" style="height: 94%"></div>
+                <span data-bar-label="6" class="font-mono text-mono-sm text-dark-on-surface">Min</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Recent Encryption Activity Log -->
+          <article class="lg:col-span-7 rounded-lg bg-dark-surface-container/80 backdrop-blur-xl border border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-dark-on-surface">Riwayat Enkripsi Terkini</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Operasi terautentikasi terbaru</p>
+              </div>
+              <span id="activity-count" class="font-mono text-mono-sm text-dark-on-surface-variant">Menampilkan 0 dari 0</span>
+            </header>
+
+            <div id="activity-list" class="divide-y divide-dark-outline-variant/40"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      const sidebar = document.getElementById('app-sidebar');
+      const openBtn = document.getElementById('open-sidebar');
+      const closeBtn = document.getElementById('close-sidebar');
+      if (openBtn && sidebar) openBtn.addEventListener('click', () => sidebar.classList.remove('-translate-x-full'));
+      if (closeBtn && sidebar) closeBtn.addEventListener('click', () => sidebar.classList.add('-translate-x-full'));
+
+      const $ = (id) => document.getElementById(id);
+      const fmtInt = (n) => Number(n).toLocaleString('en-US');
+
+      const ICON = {
+        'text:encrypt': ['file-key-2', 'bg-dark-primary-container/20 text-dark-primary'],
+        'text:decrypt': ['unlock', 'bg-dark-primary-container/20 text-dark-primary'],
+        'image:encrypt': ['image', 'bg-dark-secondary-container/25 text-dark-secondary'],
+        'image:decrypt': ['unlock', 'bg-dark-secondary-container/25 text-dark-secondary'],
+      };
+      const ERR = { authentication_failed: 'Tag tidak cocok', invalid_format: 'Data tidak valid', unsupported_media_type: 'Berkas tidak didukung',
+                    payload_too_large: 'Ukuran terlalu besar', validation_error: 'Ditolak' };
+
+      function rowHtml(a) {
+        const [icon, tint] = ICON[`${a.kind}:${a.operation}`];
+        const op = a.operation === 'encrypt' ? 'Enkripsi' : 'Dekripsi';
+        const name = a.label || (a.kind === 'text' ? (a.operation === 'encrypt' ? 'Data teks dienkripsi' : 'Data teks dibuka') : 'Berkas gambar');
+        let sub = `${a.kind === 'text' ? 'Teks' : 'Gambar'} · ${op}`;
+        if (a.status === 'failed') sub += ` · ${ERR[a.error_code] || 'Kesalahan'}`;
+        else if (a.kind === 'text') sub += a.nonce_hint ? ` · IV ${a.nonce_hint}` : '';
+        else sub += a.size_bytes != null ? ` · ${CG.formatBytes(a.size_bytes)}` : '';
+        const ok = a.status === 'success';
+        const badge = ok ? 'bg-success/15 text-success' : 'bg-dark-error-container/60 text-dark-error';
+        return `<div class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <span class="w-8 h-8 rounded-md ${tint} flex items-center justify-center shrink-0"><i data-lucide="${icon}" class="w-4 h-4" aria-hidden="true"></i></span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-dark-on-surface truncate">${CG.escapeHtml(name)}</p>
+                    <p class="font-mono text-mono-sm text-dark-on-surface-variant">${CG.escapeHtml(sub)}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-md shrink-0">
+                  <span class="px-2.5 py-0.5 rounded-full ${badge} font-label text-label-sm">${ok ? 'Terverifikasi' : 'Gagal'}</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">${CG.escapeHtml(CG.timeAgo(a.created_at))}</span>
+                </div>
+              </div>`;
+      }
+
+      function renderStats(st) {
+        $('stat-integrity').textContent = st.success_rate == null ? '—' : `${Math.round(st.success_rate)}%`;
+        $('stat-text').textContent = fmtInt(st.text.encrypt);
+        $('stat-text-sub').textContent = `${fmtInt(st.text.decrypt)} didekripsi`;
+        $('stat-image').textContent = fmtInt(st.image.encrypt);
+        $('stat-image-sub').textContent = CG.formatBytes(st.image_bytes_encrypted);
+        $('stat-rate').textContent = st.success_rate == null ? '—' : `${st.success_rate.toFixed(2)}%`;
+        $('stat-latency').textContent = st.avg_duration_ms == null ? '—' : `${Math.round(st.avg_duration_ms)} ms`;
+        $('stat-auth').textContent = st.auth_failures_24h === 0
+          ? 'Tidak ada ketidakcocokan tag autentikasi dalam 24 jam terakhir'
+          : `${st.auth_failures_24h} ketidakcocokan tag autentikasi dalam 24 jam terakhir`;
+        const days = { Mon: 'Sen', Tue: 'Sel', Wed: 'Rab', Thu: 'Kam', Fri: 'Jum', Sat: 'Sab', Sun: 'Min' };
+        const max = Math.max(1, ...st.week.map((d) => d.count));
+        st.week.forEach((d, i) => {
+          const bar = document.querySelector(`[data-bar="${i}"]`);
+          const lbl = document.querySelector(`[data-bar-label="${i}"]`);
+          if (bar) { bar.style.height = `${d.count ? Math.max(6, Math.round((d.count / max) * 100)) : 2}%`; bar.title = `${d.count} enkripsi · ${d.date}`; }
+          if (lbl) lbl.textContent = days[d.label] || d.label;
+        });
+      }
+
+      function renderHistory(h) {
+        const list = $('activity-list');
+        $('activity-count').textContent = `Menampilkan ${h.items.length} dari ${fmtInt(h.total)}`;
+        list.innerHTML = h.items.length
+          ? h.items.map(rowHtml).join('')
+          : '<p class="py-6 text-center font-body text-body-sm text-dark-on-surface-variant">Belum ada aktivitas. Enkripsi teks atau gambar untuk melihatnya di sini.</p>';
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function refresh() {
+        try {
+          const [st, h] = await Promise.all([CG.stats(), CG.history(4)]);
+          renderStats(st); renderHistory(h);
+          $('banner-engine').textContent = 'API Python Siap';
+        } catch (err) {
+          $('banner-engine').textContent = 'API Python Luring';
+          $('activity-list').innerHTML = `<p class="py-6 text-center font-body text-body-sm text-dark-error">${CG.escapeHtml(CG.errorMessage(err))}</p>`;
+        }
+      }
+      refresh();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+      setInterval(() => { if (!document.hidden) refresh(); }, 15000);
+    });
+  </script>
+
+
+</body></html>

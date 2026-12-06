@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoGuard — Kriptografi Teks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'violet-accent': '#7C3AED',
+        'cyan-glow': '#38BDF8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3F008E',
+        'dark-secondary-container': '#6001D1',
+        'dark-on-secondary-container': '#C9AEFF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+        'scan-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'scan-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'scan-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../shared/api.js"></script>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-dark-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar (App Shell) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-dark-surface-container-low/95 backdrop-blur-xl border-r border-dark-outline-variant/50 flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-xs">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-primary-container/25 border border-dark-primary/40 text-dark-primary">
+              <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <span class="font-headline text-headline-sm text-dark-on-surface">CryptoGuard</span>
+          </a>
+          <button id="close-sidebar" type="button" aria-label="Tutup navigasi" class="lg:hidden p-1.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Navigasi ruang kerja">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change font-label text-label-lg">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Dasbor</span>
+          </a>
+          <a href="TextCryptography.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-dark-primary-container/20 text-dark-primary border border-dark-primary/30 font-label text-label-lg">
+            <i data-lucide="file-key-2" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Kriptografi Teks</span>
+          </a>
+          <a href="../image-crypto/MultimediaCryptography.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change font-label text-label-lg">
+            <i data-lucide="image" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Brankas Multimedia</span>
+          </a>
+          <a href="../algorithm-info/AlgorithmInfo.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change font-label text-label-lg">
+            <i data-lucide="book-open-check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Spesifikasi Algoritma</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="rounded-md bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-dark-on-surface">Mesin AES-256-GCM</span>
+            <span id="engine-dot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Mesin kriptografi daring" class="inline-block w-2.5 h-2.5 rounded-full bg-success shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+          </div>
+          <p id="engine-text" class="font-mono text-mono-sm text-dark-on-surface-variant">API Python · Memeriksa…</p>
+        </div>
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Beranda</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 px-gutter-lg lg:px-gutter-xl border-b border-dark-outline-variant/40 bg-dark-surface/80 backdrop-blur-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="open-sidebar" type="button" aria-label="Buka navigasi" class="lg:hidden p-2 rounded-md bg-dark-surface-container border border-dark-outline-variant/60 text-dark-on-surface">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <h1 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Kriptografi Teks</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/15 text-success border border-success/30 whitespace-nowrap shrink-0">
+            <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">AES-256-GCM</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Mode Selector & Notification Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="inline-flex p-1 rounded-md bg-dark-surface-container border border-dark-outline-variant/60 self-start" role="tablist" aria-label="Mode kriptografi">
+            <button id="mode-encrypt" type="button" role="tab" aria-selected="true" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Mode Enkripsi</span>
+            </button>
+            <button id="mode-decrypt" type="button" role="tab" aria-selected="false" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="unlock" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Mode Dekripsi</span>
+            </button>
+          </div>
+
+          <!-- Toast / Status Notification -->
+          <div id="status-banner" role="status" aria-live="polite" class="hidden items-center gap-gutter-sm px-gutter-md py-2 rounded-md border font-body text-body-sm">
+            <i id="status-icon" data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+            <span id="status-message">Operasi selesai.</span>
+          </div>
+        </div>
+
+        <!-- Visual Encryption Process Indicator -->
+        <section class="rounded-lg bg-dark-surface-container/70 backdrop-blur-xl border border-dark-outline-variant/50 p-gutter-md" aria-label="Alur kriptografi">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+            <div id="step-kdf" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-dark-surface-container-lowest/70 border border-dark-outline-variant/40">
+              <span class="w-7 h-7 rounded-full bg-dark-primary-container/20 text-dark-primary flex items-center justify-center shrink-0">
+                <i data-lucide="key-round" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-dark-on-surface truncate">Kunci PBKDF2</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant truncate">SHA-256 · 256-bit</p>
+              </div>
+            </div>
+            <div id="step-iv" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-dark-surface-container-lowest/70 border border-dark-outline-variant/40">
+              <span class="w-7 h-7 rounded-full bg-dark-secondary-container/25 text-dark-secondary flex items-center justify-center shrink-0">
+                <i data-lucide="shuffle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-dark-on-surface truncate">Nonce 96-Bit</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant truncate">Salt &amp; IV CSPRNG</p>
+              </div>
+            </div>
+            <div id="step-cipher" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-dark-surface-container-lowest/70 border border-dark-outline-variant/40">
+              <span class="w-7 h-7 rounded-full bg-dark-primary-container/20 text-dark-primary flex items-center justify-center shrink-0">
+                <i data-lucide="cpu" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-dark-on-surface truncate">AES-256-GCM</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant truncate">Aliran Counter</p>
+              </div>
+            </div>
+            <div id="step-tag" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-dark-surface-container-lowest/70 border border-dark-outline-variant/40">
+              <span class="w-7 h-7 rounded-full bg-success/15 text-success flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-dark-on-surface truncate">Tag 128-Bit</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant truncate">Integritas GHASH</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dual-Pane Encryption Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Input & Key Controls -->
+          <section class="lg:col-span-6 rounded-lg bg-dark-surface-container/80 backdrop-blur-xl border border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 id="input-heading" class="font-title text-title-lg text-dark-on-surface">Masukan Plaintext</h2>
+                <p id="input-sub" class="font-body text-body-sm text-dark-on-surface-variant">Masukkan teks UTF-8, rahasia, atau data JSON</p>
+              </div>
+              <button id="btn-clear" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container-high border border-dark-outline-variant/60 text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Hapus</span>
+              </button>
+            </header>
+
+            <textarea id="text-input" rows="8" placeholder="Tempel teks rahasia, key API, atau frasa pemulihan di sini..." class="w-full flex-1 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline p-gutter-md font-mono text-mono-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none resize-none"></textarea>
+
+            <!-- Passphrase Input with Show/Hide Toggle -->
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="passphrase-input" class="font-label text-label-md text-dark-on-surface">Frasa Sandi Enkripsi</label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3.5 text-dark-on-surface-variant pointer-events-none flex items-center">
+                  <i data-lucide="key-round" class="w-4 h-4"></i>
+                </span>
+                <input id="passphrase-input" type="password" autocomplete="off" placeholder="Masukkan frasa sandi kuat 256-bit" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline pl-10 pr-11 py-3 font-mono text-mono-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+                <button id="toggle-pass" type="button" aria-label="Tampilkan frasa sandi" class="absolute right-2.5 p-1.5 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface">
+                  <i id="pass-eye" data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <button id="btn-execute" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-dark-primary-container text-dark-on-primary-container border border-dark-primary/40 shadow-[0_0_24px_rgba(37,99,235,0.35)] hover:bg-electric-blue active:scale-[0.98] transition-transform transition-colors duration-state-change">
+                <i id="exec-icon" data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+                <span id="exec-label" class="font-label text-label-lg" data-design-text-token="label-lg">Enkripsi Teks</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Ciphertext / Output Panel -->
+          <section class="lg:col-span-6 rounded-lg bg-dark-surface-container/80 backdrop-blur-xl border border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md flex-1">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h2 id="output-heading" class="font-title text-title-lg text-dark-on-surface">Keluaran Ciphertext</h2>
+                  <p id="output-sub" class="font-body text-body-sm text-dark-on-surface-variant">Data Base64 terautentikasi (Salt + IV + Ciphertext + Tag)</p>
+                </div>
+                <button id="btn-copy" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Salin keluaran" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container-high border border-dark-outline-variant/60 text-dark-on-surface hover:border-dark-primary/60 hover:text-dark-primary font-label text-label-md transition-colors duration-state-change">
+                  <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Salin Hasil</span>
+                </button>
+              </header>
+
+              <div class="relative flex-1 flex flex-col">
+                <textarea id="text-output" readonly rows="8" placeholder="Keluaran Base64 terenkripsi akan muncul di sini..." class="w-full flex-1 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant/70 text-dark-primary p-gutter-md font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary resize-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Output Telemetry -->
+            <footer class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant/40">
+              <div class="rounded-sm bg-dark-surface-container-lowest/70 px-gutter-sm py-2">
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">Ukuran Data</span>
+                <span id="meta-bytes" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">0 byte</span>
+              </div>
+              <div class="rounded-sm bg-dark-surface-container-lowest/70 px-gutter-sm py-2">
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">Entropi Kunci</span>
+                <span class="font-mono text-mono-sm text-dark-primary tabular-nums">256 bits</span>
+              </div>
+              <div class="rounded-sm bg-dark-surface-container-lowest/70 px-gutter-sm py-2">
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">Tag Autentikasi</span>
+                <span id="meta-tag" class="font-mono text-mono-sm text-success">128-bit</span>
+              </div>
+            </footer>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const sidebar = document.getElementById('app-sidebar');
+      document.getElementById('open-sidebar')?.addEventListener('click', () => sidebar.classList.remove('-translate-x-full'));
+      document.getElementById('close-sidebar')?.addEventListener('click', () => sidebar.classList.add('-translate-x-full'));
+
+      let mode = 'encrypt';
+      let busy = false;
+      let outputFromEncrypt = false;
+      const btnEncryptMode = document.getElementById('mode-encrypt');
+      const btnDecryptMode = document.getElementById('mode-decrypt');
+      const inputHeading = document.getElementById('input-heading');
+      const inputSub = document.getElementById('input-sub');
+      const outputHeading = document.getElementById('output-heading');
+      const outputSub = document.getElementById('output-sub');
+      const execLabel = document.getElementById('exec-label');
+      const btnExecute = document.getElementById('btn-execute');
+      const textInput = document.getElementById('text-input');
+      const textOutput = document.getElementById('text-output');
+      const passInput = document.getElementById('passphrase-input');
+      const statusBanner = document.getElementById('status-banner');
+      const statusMessage = document.getElementById('status-message');
+      const metaBytes = document.getElementById('meta-bytes');
+      const metaTag = document.getElementById('meta-tag');
+      const pipelineSteps = ['step-kdf', 'step-iv', 'step-cipher', 'step-tag'].map((id) => document.getElementById(id));
+
+      function showStatus(msg, isError = false) {
+        statusBanner.classList.remove('hidden', 'bg-success/15', 'text-success', 'border-success/30', 'bg-dark-error-container/60', 'text-dark-error', 'border-dark-error/40');
+        statusBanner.classList.add('inline-flex');
+        if (isError) {
+          statusBanner.classList.add('bg-dark-error-container/60', 'text-dark-error', 'border-dark-error/40');
+        } else {
+          statusBanner.classList.add('bg-success/15', 'text-success', 'border-success/30');
+        }
+        statusMessage.textContent = msg;
+        const icon = statusBanner.querySelector('svg, i');
+        const next = document.createElement('i');
+        next.id = 'status-icon';
+        next.setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
+        next.className = 'w-4 h-4 shrink-0';
+        icon.replaceWith(next);
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function idleLabel() { return mode === 'encrypt' ? 'Enkripsi Teks' : 'Dekripsi Teks'; }
+
+      // Loading state: tombol dinonaktifkan + indikator pipeline berdenyut selama request berjalan
+      function setBusy(on) {
+        busy = on;
+        btnExecute.disabled = on;
+        btnExecute.setAttribute('aria-busy', String(on));
+        btnExecute.classList.toggle('opacity-60', on);
+        btnExecute.classList.toggle('cursor-not-allowed', on);
+        pipelineSteps.forEach((el) => el?.classList.toggle('animate-pulse', on));
+        execLabel.textContent = on ? (mode === 'encrypt' ? 'Mengenkripsi…' : 'Mendekripsi…') : idleLabel();
+      }
+
+      function resetOutput() {
+        textOutput.value = '';
+        outputFromEncrypt = false;
+        metaBytes.textContent = '0 byte';
+        metaTag.textContent = '128-bit';
+        metaTag.className = 'font-mono text-mono-sm text-success';
+      }
+
+      function setMode(nextMode) {
+        if (busy || nextMode === mode) return;
+        const carry = nextMode === 'decrypt' && outputFromEncrypt && textOutput.value.startsWith('CG1:');
+        mode = nextMode;
+        const enc = mode === 'encrypt';
+        btnEncryptMode.className = enc
+          ? 'inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change'
+          : 'inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change';
+        btnDecryptMode.className = enc
+          ? 'inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change'
+          : 'inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md transition-colors duration-state-change';
+        btnEncryptMode.setAttribute('aria-selected', String(enc));
+        btnDecryptMode.setAttribute('aria-selected', String(!enc));
+        inputHeading.textContent = enc ? 'Masukan Plaintext' : 'Masukan Ciphertext';
+        inputSub.textContent = enc ? 'Masukkan teks UTF-8, rahasia, atau data JSON' : 'Tempel token Base64 CG1: hasil enkripsi';
+        outputHeading.textContent = enc ? 'Keluaran Ciphertext' : 'Plaintext Terdekripsi';
+        outputSub.textContent = enc ? 'Data Base64 terautentikasi (Salt + IV + Ciphertext + Tag)' : 'Plaintext hanya ditampilkan setelah tag autentikasi diverifikasi';
+        textInput.placeholder = enc ? 'Tempel teks rahasia, key API, atau frasa pemulihan di sini...' : 'Tempel ciphertext CG1:... di sini...';
+        textOutput.placeholder = enc ? 'Keluaran Base64 terenkripsi akan muncul di sini...' : 'Plaintext terdekripsi akan muncul di sini...';
+        execLabel.textContent = idleLabel();
+        statusBanner.classList.add('hidden');
+        statusBanner.classList.remove('inline-flex');
+        if (carry) {  // alur umum: hasil enkripsi langsung jadi input dekripsi
+          textInput.value = textOutput.value;
+          showStatus('Ciphertext dipindahkan ke kolom masukan. Masukkan frasa sandi lalu tekan Dekripsi Teks.');
+        }
+        resetOutput();
+      }
+
+      btnEncryptMode.addEventListener('click', () => setMode('encrypt'));
+      btnDecryptMode.addEventListener('click', () => setMode('decrypt'));
+
+      document.getElementById('toggle-pass').addEventListener('click', () => {
+        passInput.type = passInput.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        textInput.value = '';
+        resetOutput();
+        statusBanner.classList.add('hidden');
+        statusBanner.classList.remove('inline-flex');
+      });
+
+      document.getElementById('btn-copy').addEventListener('click', async () => {
+        if (!textOutput.value) { showStatus('Belum ada yang dapat disalin.', true); return; }
+        try {
+          await navigator.clipboard.writeText(textOutput.value);
+          showStatus('Hasil disalin ke clipboard.');
+        } catch {
+          textOutput.focus(); textOutput.select();
+          showStatus('Keluaran dipilih — tekan Ctrl+C untuk menyalin.');
+        }
+      });
+
+      btnExecute.addEventListener('click', async () => {
+        if (busy) return;
+        const raw = textInput.value;
+        const pass = passInput.value;
+        if (!raw.trim() || !pass) {
+          showStatus('Masukkan teks dan frasa sandi.', true);
+          return;
+        }
+        setBusy(true);
+        try {
+          if (mode === 'encrypt') {
+            const res = await CG.textEncrypt(raw, pass);
+            textOutput.value = res.ciphertext;
+            outputFromEncrypt = true;
+            metaBytes.textContent = res.payload_bytes + ' byte';
+            metaTag.textContent = '128-bit OK';
+            metaTag.className = 'font-mono text-mono-sm text-success';
+            showStatus('Data dienkripsi dengan AES-256-GCM dan tag autentikasi 128-bit.');
+          } else {
+            const res = await CG.textDecrypt(raw, pass);
+            textOutput.value = res.plaintext;
+            outputFromEncrypt = false;
+            metaBytes.textContent = res.payload_bytes + ' byte';
+            metaTag.textContent = '128-bit OK';
+            metaTag.className = 'font-mono text-mono-sm text-success';
+            showStatus('Data berhasil didekripsi dan tag autentikasi terverifikasi.');
+          }
+        } catch (err) {
+          textOutput.value = '';
+          outputFromEncrypt = false;
+          metaTag.textContent = err.code === 'authentication_failed' ? 'GAGAL' : '128-bit';
+          metaTag.className = err.code === 'authentication_failed' ? 'font-mono text-mono-sm text-dark-error' : 'font-mono text-mono-sm text-success';
+          showStatus(CG.errorMessage(err), true);
+        } finally {
+          setBusy(false);
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
