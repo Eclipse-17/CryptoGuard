@@ -1,10 +1,27 @@
 """Konfigurasi terpusat CryptoGuard. Nilai bisa di-override lewat environment variable."""
 import os
+
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-FRONTEND_DIR = Path(os.getenv("CRYPTOGUARD_FRONTEND_DIR", BASE_DIR.parent / "frontend"))
-DB_PATH = Path(os.getenv("CRYPTOGUARD_DB", BASE_DIR / "data" / "cryptoguard.db"))
+
+FRONTEND_DIR = Path(
+    os.getenv(
+        "CRYPTOGUARD_FRONTEND_DIR",
+        BASE_DIR.parent / "frontend"
+    )
+)
+
+if os.getenv("VERCEL"):
+    DB_PATH = Path("/tmp/cryptoguard.db")
+else:
+    DB_PATH = Path(
+        os.getenv(
+            "CRYPTOGUARD_DB",
+            BASE_DIR / "data" / "cryptoguard.db"
+        )
+    )
 
 APP_VERSION = "1.0.0"
 
